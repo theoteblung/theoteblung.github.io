@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI & Mobile Engineering · Christofer Theodore</title>
+<meta name="description" content="On-device ML for iOS and macOS: Core ML model conversion, Vision with LiDAR, and two App Store apps.">
+<meta property="og:title" content="AI & Mobile Engineering · Christofer Theodore">
+<meta property="og:description" content="On-device ML for iOS and macOS: Core ML model conversion, Vision with LiDAR, and two App Store apps.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231c1917'/><text x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'>CT</text></svg>">
+<script>(function(){try{var t=localStorage.getItem('theme');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js" defer></script>
+</head>
+<body class="page-ai">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="container nav" aria-label="Main">
+    <a class="brand" href="../"><span class="logo">CT</span><span class="name">Christofer Theodore</span></a>
+    <a class="btn btn-sm back-btn" href="../" style="margin-left:4px" aria-label="Back to Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6"/></svg><span>Back to Home</span></a>
+    <ul class="nav-links">
+      <li class="home-link"><a href="../">Home</a></li>
+      <li><a href="../backend/">Backend</a></li>
+      <li><a href="../ai_engineer/" aria-current="page">AI Engineer</a></li>
+    </ul>
+    <div class="nav-tools">
+      <a class="icon-btn social" href="https://www.linkedin.com/in/christofer-theodore-21a8b8136/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg></a>
+      <a class="icon-btn social" href="https://github.com/theoteblung" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </nav>
+</header>
+<main id="main" class="container">
+
+<section class="hero">
+  <div class="eyebrow">AI &amp; Mobile Engineering</div>
+  <h1>Machine learning that runs on the device</h1>
+  <p class="tagline">Swift apps that combine Core ML, Vision and LiDAR, built at the Apple Developer Academy with the same testing habits I learned shipping backends.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="../cv/Christofer_Theodore_Junior_AI_Engineer.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download CV</a><a class="btn" href="https://apps.apple.com/au/app/getbeta/id6803309824" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4Z"/></svg>GetBeta</a><a class="btn" href="https://apps.apple.com/id/app/wookoo/id6836295603" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4Z"/></svg>Wookoo</a><a class="btn" href="https://github.com/theoteblung" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a></div>
+</section>
+
+<section id="projects">
+  <div class="section-head"><h2>iOS &amp; macOS projects</h2></div>
+  <div class="grid">
+    <article class="card feature">
+      <h3>GetBeta</h3>
+      <div class="card-meta">iOS · App Store · 2026</div>
+      <p>Turns climbing video into 3D visualizations so coaches can guide a student's posture.</p>
+      <ul><li>Detects body pose with Apple Vision and places it in 3D with LiDAR depth, rendered through ARKit and RealityKit.</li><li>Coaching runs in real time and doesn't need the climber's height as input.</li></ul>
+      <div class="why"><strong>Thought process:</strong> coaches told us real walls are about 10 m tall, roughly twice the ~5 m working range of Vision and LiDAR. I built a bilateral depth calibration that compares the color weights of 3D color vectors around a point to find the Vision root point inside the LiDAR depth data, so the skeleton stays anchored where the sensor can no longer see reliably.</div>
+      <ul class="tags"><li><span class="tag ai">SwiftUI</span></li><li><span class="tag ai">Vision</span></li><li><span class="tag ai">ARKit</span></li><li><span class="tag ai">RealityKit</span></li><li><span class="tag ai">LiDAR</span></li></ul>
+      <div class="btn-row"><a class="btn btn-sm" href="https://apps.apple.com/au/app/getbeta/id6803309824" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4Z"/></svg>View on the App Store</a></div>
+    </article>
+    <article class="card feature">
+      <h3>Wookoo</h3>
+      <div class="card-meta">iOS · App Store · 2026</div>
+      <p>Combines the Balinese calendar's auspicious days with personal agenda planning.</p>
+      <ul><li>Used AI tools to analyze printed Balinese calendars and reverse-engineer their logic.</li><li>Wrote a Python formula combining wewaran cycles, sasih (lunar phase) and ingkel prohibitions to find auspicious days.</li></ul>
+      <div class="why"><strong>Thought process:</strong> there was no published rule set to code against, only printed calendars. I treated them as labelled data and validated the formula with three-fold testing on 2025–2027: derive it from two years, test on the third, and rotate through all three.</div>
+      <ul class="tags"><li><span class="tag ai">Swift</span></li><li><span class="tag ai">Python</span></li><li><span class="tag ai">Data analysis</span></li><li><span class="tag ai">Cross-validation</span></li></ul>
+      <div class="btn-row"><a class="btn btn-sm" href="https://apps.apple.com/id/app/wookoo/id6836295603" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4Z"/></svg>View on the App Store</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="ml">
+  <div class="section-head"><h2>Machine learning work</h2></div>
+  <article class="card feature">
+    <h3>Pediatric neurology decision-support app</h3>
+    <div class="card-meta">macOS · collaboration project · 2026 (in progress)</div>
+    <p>Converting a pediatric neurologist's legacy web application into a native macOS app that helps evaluate how effective the next medication is likely to be.</p>
+    <ul><li>Converted the existing decision-tree, random-forest and XGBoost models from Python pickle (.pkl) files to Core ML so they run inside the app.</li><li>Verified the conversion with automated unit tests in Apple's testing framework across 24,000 input combinations, comparing every output with the original models.</li></ul>
+    <div class="why"><strong>Thought process:</strong> in a medical tool a converted model that is "close enough" is not acceptable. Testing the full grid of input combinations against the original Python models turns the conversion from a hope into something I can show.</div>
+    <ul class="tags"><li><span class="tag ai">Core ML</span></li><li><span class="tag ai">XGBoost</span></li><li><span class="tag ai">Random forest</span></li><li><span class="tag ai">Decision tree</span></li><li><span class="tag ai">scikit-learn</span></li><li><span class="tag ai">Python</span></li><li><span class="tag ai">Unit testing</span></li></ul>
+  </article>
+</section>
+
+<section id="frameworks">
+  <div class="section-head"><h2>Frameworks &amp; sensors used</h2></div>
+  <div class="grid grid-2">
+    <div class="card skill-group"><h3>On-device ML</h3><p class="muted" style="font-size:.92rem">Running trained models inside the app.</p><ul class="tags"><li><span class="tag ai">Core ML</span></li><li><span class="tag ai">Vision (body pose)</span></li></ul></div>
+    <div class="card skill-group"><h3>AR &amp; spatial</h3><p class="muted" style="font-size:.92rem">Placing ML output in 3D space.</p><ul class="tags"><li><span class="tag ai">ARKit</span></li><li><span class="tag ai">RealityKit</span></li><li><span class="tag ai">LiDAR depth</span></li></ul></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head"><h2>Professional experience</h2>
+    <div class="legend"><span class="tag ai">AI / mobile</span><span class="tag be">backend</span><span class="tag lead">leadership</span></div></div>
+  <div class="timeline">
+    <div class="job">
+      <div class="job-when"><strong>Mar 2026 – Dec 2026</strong>Expected<br>Bali, Indonesia</div>
+      <div>
+        <h3>iOS Developer (Academy Program)</h3>
+        <div class="org">Apple Developer Academy @ BINUS</div>
+        <ul><li>Build iOS and macOS apps through challenge-based projects in computer vision, AR and ML deployment.</li><li>Shipped two App Store apps (GetBeta, Wookoo).</li><li>Converted XGBoost, random-forest and decision-tree models to Core ML, verified with 24,000+ automated tests.</li></ul>
+        <ul class="tags"><li><span class="tag ai">Swift</span></li><li><span class="tag ai">SwiftUI</span></li><li><span class="tag ai">Core ML</span></li><li><span class="tag ai">Vision</span></li><li><span class="tag ai">ARKit</span></li></ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="job-when"><strong>Apr 2017 – Jan 2025</strong>Seoul, South Korea</div>
+      <div>
+        <h3>Software Engineer (Full-Stack / Backend)</h3>
+        <div class="org">INNORIX</div>
+        <ul><li>Integrated the enterprise data-transfer module into React Native and Ionic mobile apps, as well as React and Vue.js web apps.</li><li>Built transfer automation and automatic retry for 1–10 GB transfers on a Node.js and MySQL backend.</li><li><span class="tag lead">lead</span> Supervised 12 developers in Vietnam through code review and structural guidance.</li></ul>
+        <ul class="tags"><li><span class="tag ai">React Native</span></li><li><span class="tag ai">Ionic</span></li><li><span class="tag be">Node.js</span></li><li><span class="tag be">MySQL</span></li></ul>
+        <p style="margin-top:10px"><a href="../backend/#experience">Full backend history →</a></p>
+      </div>
+    </div>
+    <div class="job">
+      <div class="job-when"><strong>2013 – Present</strong>Indonesia</div>
+      <div>
+        <h3>Backend Developer</h3>
+        <div class="org">Sawtu, then part-time maintenance for its largest client</div>
+        <p class="muted" style="margin:0">Operations system handling ~1M transactions a year (PHP, Laravel, MySQL).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head"><h2>Technical skills</h2></div>
+  <div class="grid grid-2">
+    <div class="card skill-group"><h3>Languages</h3><ul class="tags"><li><span class="tag ai">Swift</span></li><li><span class="tag ai">Python</span></li><li><span class="tag ai">JavaScript</span></li></ul></div>
+    <div class="card skill-group"><h3>Apple frameworks</h3><ul class="tags"><li><span class="tag ai">SwiftUI</span></li><li><span class="tag ai">Core ML</span></li><li><span class="tag ai">Vision</span></li><li><span class="tag ai">ARKit</span></li><li><span class="tag ai">RealityKit</span></li></ul></div>
+    <div class="card skill-group"><h3>Machine learning</h3><ul class="tags"><li><span class="tag ai">scikit-learn</span></li><li><span class="tag ai">XGBoost</span></li><li><span class="tag ai">Random forest</span></li><li><span class="tag ai">Decision tree</span></li><li><span class="tag ai">Model conversion</span></li></ul></div>
+    <div class="card skill-group"><h3>Quality</h3><ul class="tags"><li><span class="tag ai">Unit testing (Apple frameworks)</span></li><li><span class="tag ai">Cross-validation</span></li><li><span class="tag ai">Code review</span></li></ul></div>
+    <div class="card skill-group"><h3>Cross-platform mobile</h3><ul class="tags"><li><span class="tag ">React Native</span></li><li><span class="tag ">Ionic</span></li></ul></div>
+    <div class="card skill-group"><h3>Backend foundation</h3><ul class="tags"><li><span class="tag be">Node.js</span></li><li><span class="tag be">PHP</span></li><li><span class="tag be">MySQL</span></li><li><span class="tag be">REST APIs</span></li></ul></div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head"><h2>Education &amp; Publications</h2>
+  <a class="btn btn-sm" href="../education/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Full education &amp; publication details</a></div>
+  <div class="grid grid-2">
+    <div class="card"><h3>M.S., Ubiquitous IT</h3><div class="card-meta">Dongseo University · Busan, South Korea · 2015–2017 · Full scholarship</div></div>
+    <div class="card"><h3>Publication · ICISA 2016 (Springer)</h3><div class="card-meta">Enhanced Cloud Data Placement Strategy for Multiple Cloud Storage Services on Mobile Devices</div>
+      <div class="btn-row"><a class="btn btn-sm" href="https://doi.org/10.1007/978-981-10-0557-2_54" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Read on Springer (DOI)</a></div></div>
+  </div>
+</section>
+<p class="back-link"><a class="btn" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6"/></svg>Back to Home</a></p>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>&copy; <span id="year">2026</span> Christofer Theodore · Bali, Indonesia</div>
+    <div class="footer-links">
+      <a class="btn btn-sm" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6"/></svg>Back to Home</a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/christofer-theodore-21a8b8136/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg></a>
+      <a class="icon-btn" href="https://github.com/theoteblung" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></a>
+      <a class="icon-btn" href="mailto:christofer.theodore@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
