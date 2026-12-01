@@ -5,10 +5,10 @@
   --text: #1c1917;
   --muted: #57534e;
   --line: #e7e5e4;
-  --accent: #0f766e;          /* default / home */
-  --accent-soft: #ccfbf1;
-  --be: #0f766e;  --be-soft: #ccfbf1;   /* backend: teal */
-  --ai: #6d28d9;  --ai-soft: #ede9fe;   /* AI / mobile: violet */
+  --accent: #4C7896;          /* default / home */
+  --accent-soft: #e5eff5;
+  --be: #4C7896;  --be-soft: #e5eff5;   /* backend: steel blue */
+  --ai: #8E956B;  --ai-soft: #eff2e3;   /* AI / mobile: sage */
   --lead: #b45309; --lead-soft: #fef3c7; /* leadership */
   --radius: 12px;
   --max: 980px;
@@ -22,10 +22,10 @@
   --text: #f5f5f4;
   --muted: #a8a29e;
   --line: #292524;
-  --be: #2dd4bf;  --be-soft: #134e4a;
-  --ai: #a78bfa;  --ai-soft: #2e1065;
+  --be: #70b1db;  --be-soft: #162d3b;
+  --ai: #b5c07c;  --ai-soft: #31351d;
   --lead: #fbbf24; --lead-soft: #451a03;
-  --accent: #2dd4bf; --accent-soft: #134e4a;
+  --accent: #70b1db; --accent-soft: #162d3b;
 }
 body.page-backend { --accent: var(--be); --accent-soft: var(--be-soft); }
 body.page-ai      { --accent: var(--ai); --accent-soft: var(--ai-soft); }
